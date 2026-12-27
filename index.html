@@ -1,10 +1,53 @@
 <!doctype html>
-<!-- Bron: looplijst.html | Looplijst v1.0 | Basis: BMC_2027_v1.6.html | WHH en ChatGPT | 27-12-2026 -->
+<!-- Bron: Looplijst_v1.1.html | Looplijst v1.1 | Basis: BMC_2027_v1.6.html | WHH en ChatGPT | 27-12-2026 -->
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Looplijst"><title>Blackpool 2027 – Looplijst</title><style>
 *{box-sizing:border-box}body{font:16px system-ui;background:#f3f3fa;color:#24243b;margin:0}main{max-width:850px;margin:auto;padding:16px}header{position:relative;background:#444477;color:white;padding:22px;border-radius:12px;text-align:center}h1{margin:0}.version{position:absolute;right:9px;top:6px;color:white;font-size:12px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:16px 0}button,a.btn{background:#666699;color:white;border:0;border-radius:7px;padding:12px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button.active{background:#333355}section{background:white;border:1px solid #ccccdd;border-radius:10px;padding:16px}h2{color:#444477;margin-top:0}article{border-bottom:1px solid #ddd;padding:12px 0}input,select,textarea{font:inherit;padding:9px;border:1px solid #aaaacc;border-radius:5px;max-width:100%}textarea{width:100%;min-height:120px}label{display:block;margin:10px 0}small,footer{color:#666}footer{text-align:center;padding:20px} .warn{color:#a32626} .line{display:flex;gap:8px;flex-wrap:wrap;align-items:center} [hidden]{display:none!important}
 .dealer-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.dealer-controls label{margin:0;flex:1;min-width:135px}.dealer-controls input,.dealer-controls select{display:block;width:100%;margin-top:5px}.dealer-table-wrap{overflow-x:auto}.dealer-table{width:100%;border-collapse:collapse;font-size:14px}.dealer-table th{background:#444477;color:#fff;text-align:left;padding:9px 7px}.dealer-table th button{background:transparent;padding:4px;text-align:left;font-size:inherit;font-weight:bold}.dealer-table td{border-bottom:1px solid #dddde9;padding:9px 7px}.dealer-table tbody tr:nth-child(even){background:#f3f3fa}.dealer-table td:nth-last-child(-n+2){text-align:center}.dealer-table input[type=checkbox]{width:22px;height:22px;accent-color:#555588;cursor:pointer;margin:4px}.dealer-table tr.visited{background:#e8f4e9!important}.dealer-table tr.planned:not(.visited){background:#fff5da!important}.dealer-name{font-weight:600;overflow-wrap:anywhere}.dealer-count{color:#444477;font-weight:600;margin:12px 0}.dealer-mobile-label{display:none}
 @media(max-width:600px){.dealer-table,.dealer-table tbody{display:block}.dealer-table thead{display:none}.dealer-table tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border:1px solid #dddde9;border-radius:8px;margin:8px 0;padding:10px}.dealer-table td{border:0;padding:2px;min-width:0}.dealer-table td:first-child,.dealer-table td:nth-child(4){grid-column:1/-1}.dealer-table td:nth-child(2),.dealer-table td:nth-child(3){font-size:13px}.dealer-table td:nth-last-child(-n+2){text-align:left;display:flex;align-items:center;gap:7px;min-height:44px}.dealer-mobile-label{display:inline}.dealer-controls{gap:8px}.dealer-controls label:first-child{flex-basis:100%}}
-.dealer-quick button{min-height:44px;flex:1;touch-action:manipulation}.dealer-quick button[aria-pressed="true"]{background:#333355;outline:2px solid #9999bb;outline-offset:1px}.dealer-check{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}.dealer-controls select{min-height:44px;font-size:16px}@media(max-width:600px){.dealer-check{justify-content:flex-start;width:100%}}.apple-open{text-align:center}.dealer-url a{color:#444477;text-decoration:underline;display:inline-block;padding:8px 0}.dealer-url{white-space:nowrap}@media(max-width:600px){.dealer-table td.dealer-url{grid-column:1/-1}.dealer-url a{min-height:44px;display:inline-flex;align-items:center}}</style></head><body><main><header><span class="version">v1.0</span><h1>🎩 Blackpool 2027</h1><p>18–21 februari • Winter Gardens</p><strong id="count"></strong></header><nav id="nav"></nav><section id="view"></section><footer>Looplijst v1.0 • 27-12-2026 • WHH en ChatGPT</footer></main><script>
+.dealer-quick button{min-height:44px;flex:1;touch-action:manipulation}.dealer-quick button[aria-pressed="true"]{background:#333355;outline:2px solid #9999bb;outline-offset:1px}.dealer-check{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}.dealer-controls select{min-height:44px;font-size:16px}@media(max-width:600px){.dealer-check{justify-content:flex-start;width:100%}}.apple-open{text-align:center}.dealer-url a{color:#444477;text-decoration:underline;display:inline-block;padding:8px 0}.dealer-url{white-space:nowrap}@media(max-width:600px){.dealer-table td.dealer-url{grid-column:1/-1}.dealer-url a{min-height:44px;display:inline-flex;align-items:center}}
+/* v1.1: compact for narrow phone screens; desktop and tablets retain the table. */
+.dealer-mobile-info{display:none}
+@media(max-width:600px){
+ main{padding:7px;max-width:100%}
+ header{padding:17px 8px 11px;border-radius:8px}
+ header h1{font-size:23px;line-height:1.2}
+ header p{font-size:13px;margin:6px 0 3px}
+ header strong{font-size:14px}
+ .version{font-size:10px;right:6px;top:3px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+ nav button{min-height:44px;padding:8px 4px;font-size:15px}
+ section{padding:7px;border-radius:8px}
+ h2{font-size:19px;margin:2px 0 7px}
+ .dealer-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px;margin:5px 0 7px}
+ .dealer-controls label{min-width:0;font-size:12px;line-height:1.1}
+ .dealer-controls label:nth-child(1){grid-column:1;grid-row:1}
+ .dealer-controls label:nth-child(2){grid-column:1;grid-row:2}
+ .dealer-controls label:nth-child(3){grid-column:2;grid-row:2}
+ .dealer-controls label:nth-child(4){grid-column:2;grid-row:1}
+ .dealer-controls input,.dealer-controls select{font-size:16px;min-height:44px;margin-top:3px;padding:5px 6px}
+ .dealer-quick{gap:6px}.dealer-quick button{min-height:44px;padding:6px 3px;font-size:13px;white-space:normal}
+ .dealer-count{font-size:12px;font-weight:600;line-height:1.4;margin:8px 0 5px}
+ .dealer-desktop-name{display:none}
+ .dealer-mobile-info{display:block}
+ .dealer-table tr{grid-template-columns:minmax(0,1fr) 62px 56px;gap:4px;padding:5px 4px;margin:3px 0;border-radius:5px;align-items:center}
+ .dealer-table td{padding:0!important;min-width:0;grid-column:auto}
+ .dealer-table td:first-child{grid-column:1;grid-row:1}
+ .dealer-table td:nth-child(2),.dealer-table td:nth-child(3),.dealer-table td:nth-child(4){display:none}
+ .dealer-table td:nth-last-child(2){grid-column:2;grid-row:1}
+ .dealer-table td:last-child{grid-column:3;grid-row:1}
+ .dealer-mobile-name{display:block;color:#444477;font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+ a.dealer-mobile-name{min-height:44px;display:flex;align-items:center;gap:4px;text-decoration:underline}
+ .dealer-mobile-meta{display:block;font-size:11.5px;line-height:1.25;color:#555568;font-weight:400;margin:2px 0}
+ .dealer-table td:nth-last-child(-n+2){display:flex;justify-content:center;text-align:center;min-height:44px}
+ .dealer-check{flex-direction:column;justify-content:center;gap:2px;min-height:44px;font-size:11px;line-height:1.1;text-align:center}
+ .dealer-table input[type=checkbox]{width:21px;height:21px;margin:1px}
+ .dealer-mobile-label{display:block}
+ .dealer-table td[colspan]{grid-column:1/-1!important;display:block!important;text-align:left!important;min-height:0!important;padding:8px!important}
+ textarea{font-size:16px}
+ footer{font-size:11px;padding:9px}
+}
+</style></head><body><main><header><span class="version">v1.1</span><h1>🎩 Blackpool 2027</h1><p>18–21 februari • Winter Gardens</p><strong id="count"></strong></header><nav id="nav"></nav><section id="view"></section><footer>Looplijst v1.1 • 27-12-2026 • WHH en ChatGPT</footer></main><script>
+// Looplijst v1.1 – compacte iPhone-weergave.
 // Looplijst v1.0 – zelfstandige versie van BMC 2027 v1.6.
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='bmc2027-looplijst-v1';
@@ -40,7 +83,7 @@ function dealerPage(){
  <label>Sorteren op<select id="dealerSortSelect" onchange="chooseDealerSort(Number(this.value))">${dealerCols.map((c,i)=>i===1?'':`<option value="${i}" ${dealerSort===i?'selected':''}>${c}</option>`).join('')}</select></label>
  <label>Volgorde<select id="dealerOrderSelect" onchange="dealerAsc=this.value==='asc';renderDealerRows()"><option value="asc" ${dealerAsc?'selected':''}>Oplopend</option><option value="desc" ${!dealerAsc?'selected':''}>Aflopend</option></select></label>
  <label>Toon<select onchange="dealerFilter=this.value;renderDealerRows()">${[['all','Alle dealers'],['planned','Te bezoeken'],['visited','Bezocht'],['todo','Nog te bezoeken']].map(([v,n])=>`<option value="${v}" ${dealerFilter===v?'selected':''}>${n}</option>`).join('')}</select></label>
- </div><div class="line dealer-quick"><button type="button" id="sortPlanned" onclick="chooseDealerSort(4)">Te bezoeken bovenaan</button><button type="button" id="sortVisited" onclick="chooseDealerSort(5)">Bezocht bovenaan</button></div><div class="dealer-count" id="dealerCount" aria-live="polite"></div><div class="dealer-table-wrap">
+ </div><div class="line dealer-quick"><button type="button" id="sortPlanned" onclick="chooseDealerSort(4)"><span class="dealer-desktop-name">Te bezoeken bovenaan</span><span class="dealer-mobile-info">Te bezoeken ↑</span></button><button type="button" id="sortVisited" onclick="chooseDealerSort(5)"><span class="dealer-desktop-name">Bezocht bovenaan</span><span class="dealer-mobile-info">Bezocht ↑</span></button></div><div class="dealer-count" id="dealerCount" aria-live="polite"></div><div class="dealer-table-wrap">
  <table class="dealer-table"><thead><tr id="dealerHead"></tr></thead><tbody id="dealerRows"></tbody></table></div>`;
 }
 function chooseDealerSort(i){dealerSort=i;dealerAsc=i<4;renderDealerRows()}
@@ -65,7 +108,7 @@ function renderDealerRows(){
  $('dealerCount').textContent=`${items.length} van ${dealers.length} dealers · ${dealers.filter(d=>dealerFlags(d).planned&&!dealerFlags(d).visited).length} nog te bezoeken · ${dealers.filter(d=>dealerFlags(d).visited).length} bezocht`;
  $('dealerRows').innerHTML=items.map(d=>{
   const f=dealerFlags(d);
-  return `<tr class="${f.visited?'visited':f.planned?'planned':''}"><td class="dealer-name">${esc(d.values[0])}</td><td><span class="dealer-mobile-label">Stand: </span>${esc(d.values[2])}</td><td>${esc(d.values[3])}</td><td class="dealer-url">${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Website: ${esc(d.values[0])}" title="${esc(d.url)}">Website</a>`: '<span aria-label="Geen URL beschikbaar">—</span>'}</td>${['planned','visited'].map((k,i)=>`<td><label class="dealer-check"><input type="checkbox" aria-label="${dealerCols[i+4]}: ${esc(d.values[0])}" ${f[k]?'checked':''} onchange="setDealerFlag(${d.index},'${k}',this.checked)"><span class="dealer-mobile-label">${dealerCols[i+4]}</span></label></td>`).join('')}</tr>`;
+  return `<tr class="${f.visited?'visited':f.planned?'planned':''}"><td class="dealer-name"><span class="dealer-desktop-name">${esc(d.values[0])}</span><div class="dealer-mobile-info">${d.url?`<a class="dealer-mobile-name" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Website: ${esc(d.values[0])}">${esc(d.values[0])} <span aria-hidden="true">↗</span></a>`:`<span class="dealer-mobile-name">${esc(d.values[0])}</span>`}<span class="dealer-mobile-meta">Stand ${esc(d.values[2])} · ${esc(d.values[3])}</span></div></td><td><span class="dealer-mobile-label">Stand: </span>${esc(d.values[2])}</td><td>${esc(d.values[3])}</td><td class="dealer-url">${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Website: ${esc(d.values[0])}" title="${esc(d.url)}">Website</a>`: '<span aria-label="Geen URL beschikbaar">—</span>'}</td>${['planned','visited'].map((k,i)=>`<td><label class="dealer-check"><input type="checkbox" aria-label="${dealerCols[i+4]}: ${esc(d.values[0])}" ${f[k]?'checked':''} onchange="setDealerFlag(${d.index},'${k}',this.checked)"><span class="dealer-mobile-label">${dealerCols[i+4]}</span></label></td>`).join('')}</tr>`;
  }).join('')||'<tr><td colspan="6">Geen dealers gevonden.</td></tr>';
 }
 function setDealerFlag(i,k,checked){
